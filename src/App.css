@@ -36,3 +36,71 @@
     transform: rotate(360deg);
   }
 }
+
+.navbar-start{
+  width: 100%;
+}
+
+.app-container{
+  background-color: wheat;
+}
+
+.navbar{
+  background: none !important;
+}
+
+.navbar-item, .navbar-item a{
+  color: crimson !important ;
+}
+
+.site-heading{
+  font-family: outfit;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.navbar-start .navbar-item {
+  width: 15%;
+}
+
+.navbar-start{
+  justify-content: center !important;
+}
+
+.h1-heading{
+  font-family: outfit;
+  font-weight: bold;
+  font-size: 70px;
+  color: crimson;
+  line-height: 100%;
+}
+
+.h2-heading{
+  font-family: outfit;
+  font-weight: bold;
+  font-size: 47px;
+  color: crimson;
+  line-height: 100%;
+}
+
+
+.body-text{
+  font-family: roboto;
+  font-size: 18px;
+  color: black;
+}
+
+.buttons{
+  justify-content: center !important;
+}
+
+.btn1{
+  background-color: #ab695d !important;
+}
+
+.sub-heading{
+  color: black;
+  font-family: roboto;
+  font-weight: bold;
+  font-size: 20px;
+}
