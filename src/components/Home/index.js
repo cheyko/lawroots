@@ -31,8 +31,8 @@ const Home = props => {
                 </div>
             </div>
             <div className="column is-half-desktop is-full-mobile">
-              <figure class="image">
-                <img src={`${process.env.PUBLIC_URL}/image1.png`} />
+              <figure className="image">
+                <img alt="law logo" src={`${process.env.PUBLIC_URL}/image1.png`} />
               </figure>
             </div>
           </div>
@@ -41,8 +41,8 @@ const Home = props => {
         <div className="hero">
           <div className="columns">
             <div className="column is-half-desktop is-full-mobile">
-            <figure class="image">
-                <img src={`${process.env.PUBLIC_URL}/image2.png`} />
+            <figure className="image">
+                <img alt="lawyers arguing in court" src={`${process.env.PUBLIC_URL}/image2.png`} />
               </figure>
             </div>
             <div className="column is-half-desktop is-full-mobile has-text-centered">
@@ -80,8 +80,8 @@ const Home = props => {
                 </div>
             </div>
             <div className="column is-half-desktop is-full-mobile">
-              <figure class="image">
-                <img src={`${process.env.PUBLIC_URL}/image3.png`} />
+              <figure className="image">
+                <img alt="lawyers in court" src={`${process.env.PUBLIC_URL}/image3.png`} />
               </figure>
             </div>
           </div>
@@ -115,44 +115,44 @@ const Home = props => {
           {pageview === "details" ? 
             <div className="details">
               <div className="container has-text-left p-3">
-                <div class="panel">
-                  <p class="panel-heading">CASE HEADINGS</p>
+                <div className="panel">
+                  <p className="panel-heading">CASE HEADINGS</p>
                 
-                  <div class="panel-block">
+                  <div className="panel-block">
                     <span className="sub-heading"> Case Name: </span>&nbsp;
                     <span className="is-underlined"> Samuels, Darven v Dolphin Cove Limited</span>
                   </div>
-                  <div class="panel-block">
+                  <div className="panel-block">
                     <span className="sub-heading"> Court: </span>&nbsp;
                     <span> Supreme Court </span>
                   </div>
-                  <div class="panel-block">
+                  <div className="panel-block">
                     <span className="sub-heading"> Claim Number: </span>&nbsp;
                     <span> SU2023CV00847 </span>
                   </div>
-                  <div class="panel-block">
+                  <div className="panel-block">
                     <span className="sub-heading"> Neutral Citation: </span>&nbsp;
                     <span> [2025] JMSC Civ 70 </span>
                   </div>
-                  <div class="panel-block">
+                  <div className="panel-block">
                     <span className="sub-heading"> Presiding Judge: </span>&nbsp;
                     <span> The Hon Miss Justice Carole Barnaby </span>
                   </div>
-                  <div class="panel-block">
+                  <div className="panel-block">
                     <span className="sub-heading"> End Date: </span>&nbsp;
                     <span> Friday, June 6, 2025 </span>
                   </div>
-                  <div class="panel-block">
+                  <div className="panel-block">
                     <span className="sub-heading"> Tag(s): </span>&nbsp;
                     <span className="tag"> Litigation </span>
                   </div>
                 </div>
               </div>
               <div className="container has-text-left p-3">
-                <div class="panel">
-                  <p class="panel-heading"> SYNOPSIS </p>
+                <div className="panel">
+                  <p className="panel-heading"> SYNOPSIS </p>
                 
-                  <div class="panel-block">
+                  <div className="panel-block">
                     <span> 
                     In the Supreme Court of Judicature of Jamaica, Darven Samuels brought a claim 
                     against Dolphin Cove Limited for negligence and employer's liability, or 

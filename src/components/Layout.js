@@ -1,65 +1,88 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import withContext from "../withContext";
+import { useNavigate } from "react-router-dom";
 
-export default function Layout({ children }) {
-  return (
-    <div className="app-container">
-        <nav class="navbar" role="navigation" aria-label="main navigation">
-            <div class="navbar-brand">
-                <span className="navbar-item site-heading"> LAWROOTS</span>
+const Layout = props => {
+  
+    let navigate = useNavigate();
+  
+    const logout = e => {
+        console.log("test");
+        props.context.logout(e).then((res) => {
+            if (res === true){
+                navigate("/");
+            }
+        });
+    }
 
-                <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarBasicExample">
-                <span aria-hidden="true"></span>
-                <span aria-hidden="true"></span>
-                <span aria-hidden="true"></span>
-                <span aria-hidden="true"></span>
-                </a>
-            </div>
+    return (
+        <div className="app-container">
+            <nav className="navbar" role="navigation" aria-label="main navigation">
+                <div className="navbar-brand">
+                    <span className="navbar-item site-heading"> LAWROOTS</span>
 
-            <div id="navbarBasicExample" class="navbar-menu">
-                <div class="navbar-start">
-                    
-                    <a class="navbar-item">
-                        <Link to="/">Home</Link>
-                    </a>
+                    <span role="button" className="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarBasicExample">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    </span>
+                </div>
 
-                    <a class="navbar-item">
-                        <Link to="/about">About</Link>
-                    </a>
+                <div id="navbarBasicExample" className="navbar-menu">
+                    <div className="navbar-start">
+                        
+                        <span className="navbar-item">
+                            <Link to="/">Home</Link>
+                        </span>
 
-                    <a class="navbar-item">
-                        <Link to="/about">Pricing</Link>
-                    </a>
+                        <span className="navbar-item">
+                            <Link to="/about">About</Link>
+                        </span>
 
-                    <a class="navbar-item">
-                        <Link to="/about">Cases</Link>
-                    </a>
+                        <span className="navbar-item">
+                            <Link to="/about">Pricing</Link>
+                        </span>
 
-                    <a class="navbar-item">
-                        <Link to="/about">Contact</Link>
-                    </a>
-                    </div>
-                    <div class="navbar-end">
-                        <div class="navbar-item">
-                            <div class="buttons">
-                            <a class="button is-primary">
-                                <strong>Sign up</strong>
-                            </a>
-                            <a class="button is-light">
-                                Log in
-                            </a>
+                        <span className="navbar-item">
+                            <Link to="/about">Cases</Link>
+                        </span>
+
+                        <span className="navbar-item">
+                            <Link to="/about">Contact</Link>
+                        </span>
+                        </div>
+                        <div className="navbar-end">
+                            <div className="navbar-item">
+                                {!props.context.user ? 
+                                (
+                                    <div className="buttons">
+                                        <span className="button is-primary">
+                                        <Link to="/signup"><strong>Sign up</strong></Link>
+                                        </span>
+                                        <span className="button is-light">
+                                            <Link to="/login">Login</Link>
+                                        </span>
+                                    </div>
+                                ):(
+                                    <span onClick={e => logout(e)} className="button is-light">
+                                        Logout
+                                    </span>
+                                )
+                                }
                             </div>
                         </div>
-                    </div>
-                
-            </div>
-        </nav>
+                    
+                </div>
+            </nav>
+            <br />
+        <main>{props.children}</main>
         <br />
-      <main>{children}</main>
-      <br />
-      <div className="footer">
+        <div className="footer">
 
-      </div>
-    </div>
-  );
+        </div>
+        </div>
+    );
 }
+export default withContext(Layout);

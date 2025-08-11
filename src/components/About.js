@@ -1,5 +1,13 @@
 import React from "react";
+import withContext from "../withContext";
 
-export default function About() {
-  return <h2>About Page</h2>;
+const About = props => {
+  console.log(props);
+
+  return(
+    <div>
+      <h2>ABOUT</h2>
+    </div>
+  )
 }
+export default withContext(About);
