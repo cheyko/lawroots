@@ -10,6 +10,7 @@ import Context from "./Context";
 
 import './App.css';
 import Signup from "./components/Signup";
+import Upload from "./components/Upload";
 
 export default class App extends Component {
 
@@ -103,6 +104,7 @@ export default class App extends Component {
               <Route path="/about" element={<About />} />
               <Route path="/login" element={<Login />} />
               <Route path="/signup" element={<Signup />} />
+              <Route path="/upload" element={<Upload />} />
             </Routes>
           </Layout>
         </Router>

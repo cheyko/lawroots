@@ -54,3 +54,27 @@ class User(db.Model):
     
     def __repr__(self):
         return '<User %s %s %s>' % (self.firstname, self.lastname, self.email)
+
+class Cases(db.Model):
+    __tablename__ = 'lr_cases'
+
+    case_id = db.Column(db.Integer, db.Sequence('lr_cases_case_id_seq'), primary_key=True)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    case_name = db.Column(db.String(255))
+    court = db.Column(db.String(255))
+    claim_number = db.Column(db.String(80))
+    neutral_citation = db.Column(db.String(80))
+    judge = db.Column(db.String(80))
+    enddate = db.Column(db.String(80))
+    keywords = db.Column(db.String(255))
+    original_file_s3_path = db.Column(db.String(255))
+    summary_s3_path = db.Column(db.String(255), nullable=True)
+
+    def __init__(self, case_name, court, claim_number, neutral_citation, judge, enddate, keywords):
+        self.case_name = case_name
+        self.court = court
+        self.claim_number = claim_number
+        self.neutral_citation = neutral_citation
+        self.judge = judge
+        self.enddate = enddate
+        self.keywords = keywords

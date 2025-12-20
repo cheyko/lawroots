@@ -52,27 +52,32 @@ const Layout = props => {
                         <span className="navbar-item">
                             <Link to="/about">Contact</Link>
                         </span>
-                        </div>
-                        <div className="navbar-end">
-                            <div className="navbar-item">
-                                {!props.context.user ? 
-                                (
-                                    <div className="buttons">
-                                        <span className="button is-primary">
+
+                        <span className="navbar-item">
+                            <Link to="/upload">Upload</Link>
+                        </span>
+                    </div>
+                    <div className="navbar-end">
+                        <div className="navbar-item">
+                            {!props.context.user ? 
+                            (
+                                <div className="buttons">
+                                    <span className="button is-primary">
                                         <Link to="/signup"><strong>Sign up</strong></Link>
-                                        </span>
-                                        <span className="button is-light">
-                                            <Link to="/login">Login</Link>
-                                        </span>
-                                    </div>
-                                ):(
-                                    <span onClick={e => logout(e)} className="button is-light">
-                                        Logout
                                     </span>
-                                )
-                                }
-                            </div>
+                                    <span className="button is-light">
+                                        <Link to="/login">Login</Link>
+                                    </span>
+                                </div>
+                            ):(
+                                <span onClick={e => logout(e)} className="button is-light">
+                                    Logout
+                                </span>
+                                 
+                            )
+                            }
                         </div>
+                    </div>
                     
                 </div>
             </nav>

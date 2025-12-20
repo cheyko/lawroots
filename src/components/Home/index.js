@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import withContext from "../../withContext";
 
 import { Worker } from '@react-pdf-viewer/core';
@@ -10,7 +10,16 @@ import '@react-pdf-viewer/core/lib/styles/index.css';
 
 const Home = props => {
 
+  const [latestCase, setLatestCase] = useState(null);
   const [pageview, setPageView] = useState("details");
+
+  useEffect(() => {
+    fetch(`${process.env.REACT_APP_PROXY}/api/cases/latest`)
+      .then(res => res.json())
+      .then(data => setLatestCase(data))
+      .catch(err => console.error(err));
+  }, []);
+
   return (
     <div className="container homepage">
         <div className="hero">
@@ -87,6 +96,7 @@ const Home = props => {
           </div>
         </div>
         <br></br>
+        {latestCase ?
         <div className="hero has-text-centered box">
           <h2 className="h2-heading">
               Latest Case
@@ -120,31 +130,31 @@ const Home = props => {
                 
                   <div className="panel-block">
                     <span className="sub-heading"> Case Name: </span>&nbsp;
-                    <span className="is-underlined"> Samuels, Darven v Dolphin Cove Limited</span>
+                    <span className="is-underlined"> {latestCase.case_name}</span>
                   </div>
                   <div className="panel-block">
                     <span className="sub-heading"> Court: </span>&nbsp;
-                    <span> Supreme Court </span>
+                    <span> {latestCase.court} </span>
                   </div>
                   <div className="panel-block">
-                    <span className="sub-heading"> Claim Number: </span>&nbsp;
-                    <span> SU2023CV00847 </span>
+                    <span className="sub-heading"> Case Number: </span>&nbsp;
+                    <span> {latestCase.claim_number} </span>
                   </div>
                   <div className="panel-block">
                     <span className="sub-heading"> Neutral Citation: </span>&nbsp;
-                    <span> [2025] JMSC Civ 70 </span>
+                    <span> {latestCase.neutral_citation} </span>
                   </div>
                   <div className="panel-block">
                     <span className="sub-heading"> Presiding Judge: </span>&nbsp;
-                    <span> The Hon Miss Justice Carole Barnaby </span>
+                    <span> {latestCase.judge} </span>
                   </div>
                   <div className="panel-block">
                     <span className="sub-heading"> End Date: </span>&nbsp;
-                    <span> Friday, June 6, 2025 </span>
+                    <span> {latestCase.enddate} </span>
                   </div>
                   <div className="panel-block">
                     <span className="sub-heading"> Tag(s): </span>&nbsp;
-                    <span className="tag"> Litigation </span>
+                    <span className="tag"> {latestCase.keywords} </span>
                   </div>
                 </div>
               </div>
@@ -153,42 +163,9 @@ const Home = props => {
                   <p className="panel-heading"> SYNOPSIS </p>
                 
                   <div className="panel-block">
-                    <span> 
-                    In the Supreme Court of Judicature of Jamaica, Darven Samuels brought a claim 
-                    against Dolphin Cove Limited for negligence and employer's liability, or 
-                    alternatively, for breach of contract. The claim, filed on March 21, 2023,
-                    contends that the accident was caused by the defendant's negligence and/or 
-                    its agents, leading to the claimant's personal injuries, loss, and damage. 
-                    The defendant denied liability on July 14, 2023, and argued that the claimant's own 
-                    negligence was the sole or contributing cause of the accident. The defendant also
-                    contended that the claimant failed to mitigate his losses by unreasonably declining 
-                    an offer of alternative duties after the incident.
-
-
-
-
-
-    The claimant, Darven Samuels, filed a Notice of Application for Court Orders to amend his Particulars of Claim after the limitation period had passed. The proposed amendments sought to add new injuries, include a medical report from Dr. Rodney, add the cost of that report as a special damage, and insert dates for previously identified receipts.
-
-
-
-    Justice C. Barnaby heard the application on May 21 and June 6, 2025, and decided to allow the application in part. The court's decision was based on whether the amendments were prohibited by the expiry of the limitation period and whether they should be permitted under the court's discretion.
-
-
-
-    The court permitted the amendment to include dates for receipts already listed in the Particulars of Claim, as this only served to add clarity and was not opposed by the defendant. The court also allowed the inclusion of abrasions to the left knee and arm, and numbness to the left arm and fingers, as these injuries were documented in medical reports attached to the original claim, and their omission was an oversight. The court found that these amendments did not involve a new set of facts and were not prohibited by the expired limitation period.
-
-
-
-
-
-    However, the court refused the amendments related to the injuries listed from vii to xviii, which were based on a medical report from Dr. Bert Rodney. The judge found that the new injuries, which emerged from an examination by Dr. Rodney after the limitation period had expired, constituted a "fresh claim" in negligence. The claimant had defaulted on a medical follow-up for over three years, and no explanation for this default or subsequent need for medical attention was provided. The court concluded that these amendments would involve a "new consideration of a new set of facts" and would change the complexion of the case the defendant had to meet. Therefore, the court denied permission to rely on Dr. Rodney's report, its associated receipt, and the addition of its cost as a special damage.
-
-
-
-
-
-    The court refused the claimant's oral application for leave to appeal, stating that the articulated grounds did not have a real prospect of success. Costs for the application were determined to be "costs in the claim". The case management conference was adjourned to September 24, 2025. </span>
+                    <span style={{ whiteSpace: "pre-line" }}>
+                      {latestCase.summary}
+                    </span>
                   </div>
                   
                 </div>
@@ -203,13 +180,16 @@ const Home = props => {
                           height: '750px',
                       }}
                   >
-                      <Viewer fileUrl={`${process.env.PUBLIC_URL}/test.pdf`} />
+                      <Viewer fileUrl={latestCase.file_url} />
                   </div>
                 </Worker>
               </div>
             </div>
           }
         </div>
+        :
+        <div className="has-text-centered p-6">Loading latest case…</div>
+        }
     </div>
   )
 }
